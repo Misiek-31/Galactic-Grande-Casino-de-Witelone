@@ -1,0 +1,4 @@
+Rozszerzenie dodaje do bazy sklepu obsługę dostawców produktów poprzez dwie nowe tabele: `dostawcy` 
+(dane kontaktowe i identyfikacyjne firm) oraz tabelę łączącą `produkty_dostawcy`, połączoną kluczem obcym z istniejącą tabelą `produkty`. 
+Zastosowano relację wiele-do-wielu (N:M), ponieważ jeden dostawca może dostarczać wiele różnych produktów, a ten sam produkt może być zamawiany od kilku dostawców. 
+Tabela łącząca przechowuje atrybuty zależne od konkretnej pary produkt–dostawca (`cena_zakupu` i `czas_dostawy_dni`), a złożony klucz główny `(produkt_id, dostawca_id)` eliminuje duplikaty i utrzymuje schemat w 3NF.
